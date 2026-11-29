@@ -2,12 +2,10 @@
 # 1. A boolean filter checks a condition for each row. For example, checking
 #    whether the region is South keeps each South order and skips the others.
 # 2. df["revenue"] returns a Series. df[["revenue"]] returns a one-column
-#    DataFrame. This matters when a function expects a table or when you need
-#    a column-level operation such as checking .columns.
-# 3. I would choose pandas because I can run the same analysis on next
-#    month's sales file without repeating the filters and formulas by hand.
-
-import pandas as pd
+#    DataFrame. This is significant when passing a table to a function, and when relying on the table in other situations.
+#    a check at the column level, e.g., .columns.
+# 3. I would run pandas – because I can perform the same analysis on next
+#    month's sales file, no manually repeated filters and formulas.
 
 # 1. Load and inspect the orders.
 df = pd.read_csv("data/retail_sales.csv")
